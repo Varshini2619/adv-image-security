@@ -1,0 +1,7 @@
+data/*
+!data/.gitkeep
+weights/*.pt
+!weights/.gitkeep
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
