@@ -24,7 +24,8 @@ adversarial training, and an honest evaluation of what the defence costs.
 ## Results (to fill in)
 | Model | Clean acc | FGSM | PGD-10 | PGD-50 | DeepFool |
 |---|---|---|---|---|---|
-| Baseline | | | | | |
+| Baseline | 93.25% | 4.8% | 0.0% | 0.0% | 5.0% (mean L2 0.17) |
+Attacks use eps = 8/255 on the first 1,000 test images (DeepFool: 300 images). Clean accuracy is from the full 10,000-image test set.
 | Adv. trained | | | | | |
 
 See `docs/THREAT_MODEL.md` for the attacker assumptions.
