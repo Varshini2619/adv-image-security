@@ -43,6 +43,7 @@ def main():
     p.add_argument("--n", type=int, default=1000)
     p.add_argument("--n_deepfool", type=int, default=300, help="DeepFool is slow")
     p.add_argument("--eps", type=float, default=8 / 255)
+    p.add_argument("--tag", default="", help="suffix for output files, e.g. adv_fgsm")
     a = p.parse_args()
 
     dev = get_device()
@@ -82,7 +83,8 @@ def main():
           f"mean L2 {l2:.3f}  mean Linf {linf*255:.2f}/255")
 
     os.makedirs("results", exist_ok=True)
-    with open("results/whitebox.json", "w") as f:
+    sfx = f"_{a.tag}" if a.tag else ""
+    with open(f"results/whitebox{sfx}.json", "w") as f:
         json.dump(results, f, indent=2)
 
     # Figure: original / adversarial / amplified difference for correctly-classified images
@@ -104,8 +106,8 @@ def main():
         ax[1, 0].text(-0.1, 0.5, "PGD-10", transform=ax[1, 0].transAxes, rotation=90, va="center", ha="right")
         ax[2, 0].text(-0.1, 0.5, "difference", transform=ax[2, 0].transAxes, rotation=90, va="center", ha="right")
         plt.tight_layout()
-        plt.savefig("results/examples.png", dpi=150)
-        print("saved results/examples.png")
+        plt.savefig(f"results/examples{sfx}.png", dpi=150)
+        print(f"saved results/examples{sfx}.png")
 
 
 if __name__ == "__main__":
