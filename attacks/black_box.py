@@ -96,15 +96,34 @@ def square_attack(url, x0, true_label, eps=8 / 255, budget=2000, sleep=0.0, log_
     return x_adv, queries, False, true_label
 
 
+def load_cifar10_test(data_dir):
+    """Load the CIFAR-10 python-pickle test batch directly (no torch/torchvision needed).
+    Downloads+extracts the official tarball the first time, into data_dir."""
+    import pickle, tarfile, urllib.request
+    os.makedirs(data_dir, exist_ok=True)
+    batch_dir = os.path.join(data_dir, "cifar-10-batches-py")
+    test_file = os.path.join(batch_dir, "test_batch")
+    if not os.path.exists(test_file):
+        url = "https://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz"
+        tgz = os.path.join(data_dir, "cifar-10-python.tar.gz")
+        print("Downloading CIFAR-10 test set (~170MB, one-time)...")
+        urllib.request.urlretrieve(url, tgz)
+        with tarfile.open(tgz) as t:
+            t.extractall(data_dir)
+    with open(test_file, "rb") as f:
+        d = pickle.load(f, encoding="bytes")
+    imgs = d[b"data"].reshape(-1, 3, 32, 32).transpose(0, 2, 3, 1)  # NHWC uint8
+    labels = d[b"labels"]
+    return imgs, labels
+
+
 def cmd_query(a):
-    from torchvision import datasets  # only used to pull a few real CIFAR-10 test images
-    import torchvision.transforms as T
-    ds = datasets.CIFAR10(root=a.data, train=False, download=True, transform=T.ToTensor())
+    imgs, labels = load_cifar10_test(a.data)
 
     results, total_q, flips = [], 0, 0
     for i in range(a.n):
-        img, y = ds[i]
-        x0 = img.permute(1, 2, 0).numpy().astype(np.float32)
+        x0 = (imgs[i].astype(np.float32)) / 255.0
+        y = labels[i]
         true_label = CLASSES[y]
         t0 = time.time()
         _, q, flipped, final_label = square_attack(a.url, x0, true_label, eps=a.eps, budget=a.budget, sleep=a.sleep)
