@@ -1,0 +1,149 @@
+{
+  "n": 20,
+  "eps": 0.03137254901960784,
+  "budget": 1000,
+  "attack_success_rate": 0.2,
+  "mean_queries": 820.2,
+  "results": [
+    {
+      "i": 0,
+      "true": "cat",
+      "final": "cat",
+      "flipped": false,
+      "queries": 1000
+    },
+    {
+      "i": 1,
+      "true": "ship",
+      "final": "ship",
+      "flipped": false,
+      "queries": 1000
+    },
+    {
+      "i": 2,
+      "true": "ship",
+      "final": "ship",
+      "flipped": false,
+      "queries": 1000
+    },
+    {
+      "i": 3,
+      "true": "plane",
+      "final": "plane",
+      "flipped": false,
+      "queries": 1000
+    },
+    {
+      "i": 4,
+      "true": "frog",
+      "final": "frog",
+      "flipped": false,
+      "queries": 1000
+    },
+    {
+      "i": 5,
+      "true": "frog",
+      "final": "frog",
+      "flipped": false,
+      "queries": 1000
+    },
+    {
+      "i": 6,
+      "true": "car",
+      "final": "truck",
+      "flipped": true,
+      "queries": 382
+    },
+    {
+      "i": 7,
+      "true": "frog",
+      "final": "deer",
+      "flipped": true,
+      "queries": 1
+    },
+    {
+      "i": 8,
+      "true": "cat",
+      "final": "cat",
+      "flipped": false,
+      "queries": 1000
+    },
+    {
+      "i": 9,
+      "true": "car",
+      "final": "truck",
+      "flipped": true,
+      "queries": 17
+    },
+    {
+      "i": 10,
+      "true": "plane",
+      "final": "plane",
+      "flipped": false,
+      "queries": 1000
+    },
+    {
+      "i": 11,
+      "true": "truck",
+      "final": "truck",
+      "flipped": false,
+      "queries": 1000
+    },
+    {
+      "i": 12,
+      "true": "dog",
+      "final": "deer",
+      "flipped": true,
+      "queries": 4
+    },
+    {
+      "i": 13,
+      "true": "horse",
+      "final": "horse",
+      "flipped": false,
+      "queries": 1000
+    },
+    {
+      "i": 14,
+      "true": "truck",
+      "final": "truck",
+      "flipped": false,
+      "queries": 1000
+    },
+    {
+      "i": 15,
+      "true": "ship",
+      "final": "ship",
+      "flipped": false,
+      "queries": 1000
+    },
+    {
+      "i": 16,
+      "true": "dog",
+      "final": "dog",
+      "flipped": false,
+      "queries": 1000
+    },
+    {
+      "i": 17,
+      "true": "horse",
+      "final": "horse",
+      "flipped": false,
+      "queries": 1000
+    },
+    {
+      "i": 18,
+      "true": "ship",
+      "final": "ship",
+      "flipped": false,
+      "queries": 1000
+    },
+    {
+      "i": 19,
+      "true": "frog",
+      "final": "frog",
+      "flipped": false,
+      "queries": 1000
+    }
+  ]
+}
