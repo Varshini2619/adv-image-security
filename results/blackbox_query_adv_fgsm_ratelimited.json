@@ -1,0 +1,44 @@
+{
+  "n": 5,
+  "eps": 0.03137254901960784,
+  "budget": 300,
+  "attack_success_rate": 0.0,
+  "mean_queries": 300.0,
+  "results": [
+    {
+      "i": 0,
+      "true": "cat",
+      "final": "cat",
+      "flipped": false,
+      "queries": 300
+    },
+    {
+      "i": 1,
+      "true": "ship",
+      "final": "ship",
+      "flipped": false,
+      "queries": 300
+    },
+    {
+      "i": 2,
+      "true": "ship",
+      "final": "ship",
+      "flipped": false,
+      "queries": 300
+    },
+    {
+      "i": 3,
+      "true": "plane",
+      "final": "plane",
+      "flipped": false,
+      "queries": 300
+    },
+    {
+      "i": 4,
+      "true": "frog",
+      "final": "frog",
+      "flipped": false,
+      "queries": 300
+    }
+  ]
+}
